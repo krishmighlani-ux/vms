@@ -1,25 +1,26 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function EditVehicle(props) {
-  const params = use(props.params); // ✔ FIX
+  const { id } = use(props.params); // unwrap
   const router = useRouter();
+
   const [form, setForm] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!params?.id) return; // ⬅ prevent undefined fetch
+    if (!id) return;
 
-    fetch(`/api/vehicles/${params.id}`)
+    fetch(`/api/vehicles/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Vehicle not found");
         return res.json();
       })
       .then((data) => setForm(data))
       .catch((err) => setError(err.message));
-  }, [params.id]);
+  }, [id]);
 
   if (error) return <p className="p-6 text-red-500">{error}</p>;
   if (!form) return <p className="p-6">Loading...</p>;
@@ -31,8 +32,9 @@ export default function EditVehicle(props) {
   const handleUpdate = async (e) => {
     e.preventDefault();
 
-    await fetch(`/api/vehicles/${params.id}`, {
+    await fetch(`/api/vehicles/${id}`, {
       method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),
     });
 

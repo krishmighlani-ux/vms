@@ -1,23 +1,25 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 
 export default function VehicleDetails(props) {
-  const params = use(props.params);  
+  // unwrap params
+  const { id } = use(props.params);
+
   const [vehicle, setVehicle] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!params?.id) return; // ⬅️ prevents calling undefined API
+    if (!id) return;
 
-    fetch(`/api/vehicles/${params.id}`)
+    fetch(`/api/vehicles/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Vehicle not found");
         return res.json();
       })
       .then((data) => setVehicle(data))
       .catch((err) => setError(err.message));
-  }, [params.id]);
+  }, [id]);
 
   if (error) return <p className="p-6 text-red-500">{error}</p>;
   if (!vehicle) return <p className="p-6">Loading...</p>;
@@ -25,11 +27,11 @@ export default function VehicleDetails(props) {
   return (
     <div className="p-6">
       <h1 className="text-3xl font-bold mb-4">{vehicle.name}</h1>
-      <p>Model: {vehicle.model}</p>
-      <p>Status: {vehicle.status}</p>
-      <p>Kilometers: {vehicle.km}</p>
-      <p>Fuel: {vehicle.fuel}%</p>
-      <p>Last Service: {vehicle.lastService}</p>
+      <p><b>Model:</b> {vehicle.model}</p>
+      <p><b>Status:</b> {vehicle.status}</p>
+      <p><b>Kilometers:</b> {vehicle.km}</p>
+      <p><b>Fuel:</b> {vehicle.fuel}%</p>
+      <p><b>Last Service:</b> {vehicle.lastService}</p>
     </div>
   );
 }
