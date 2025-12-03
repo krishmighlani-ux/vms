@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* optional global styling */
+body {
+  background: #f5f7fa;
+  font-family: ui-sans-serif, system-ui;
+}
