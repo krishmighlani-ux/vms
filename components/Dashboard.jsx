@@ -6,11 +6,19 @@ import VehicleCard from "./VehicleCard";
 export default function Dashboard() {
   const [vehicles, setVehicles] = useState([]);
 
-  useEffect(() => {
-    fetch("/api/vehicles")
-      .then(res => res.json())
-      .then(data => setVehicles(data));
-  }, []);
+useEffect(() => {
+  fetch("/api/vehicles")
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to load vehicles");
+      return res.json();
+    })
+    .then((data) => setVehicles(data))
+    .catch((err) => {
+      console.error("Dashboard fetch error:", err);
+      setVehicles([]);
+    });
+}, []);
+
 
 
   return (
